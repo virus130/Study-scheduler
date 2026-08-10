@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Collaborative Study Scheduler</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:#1e293b;
+    padding:15px;
+    border-radius:12px;
+    margin:15px 0;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.8;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    background:#334155;
+    color:white;
+    border:none;
+    border-radius:6px;
+}
+
+.hidden{
+    display:none;
+}
+
+.modal{
+    position:fixed;
+    top:10%;
+    left:10%;
+    right:10%;
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    border:1px solid #475569;
+}
+
+a{
+    color:#60a5fa;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- AUTH PAGE -->
+
+<div id="auth-page" class="card hidden">
+
+<h2>📚 Study Scheduler Login</h2>
+
+<input id="authFirst" placeholder="First Name">
+
+<input id="authLast" placeholder="Last Name">
+
+<input id="authEmail" placeholder="Email">
+
+<input id="authDept" placeholder="Department">
+
+
+<button onclick="login()">
+Login / Register
+</button>
+
+
+</div>
+
+
+
+
+
+<!-- DASHBOARD -->
+
+
+<div id="dashboard" class="hidden">
+
+
+<h1>
+📚 Study Groups
+</h1>
+
+
+<h3>
+Welcome, <span id="current-user-name"></span>
+</h3>
+
+
+<button onclick="showCreateGroup()">
++ Create Group
+</button>
+
+
+<button onclick="logout()" style="background:#dc2626">
+Logout
+</button>
+
+
+<div id="group-list">
+
+Loading groups...
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- GROUP PAGE -->
+
+
+<div id="group-page" class="hidden">
+
+
+<button onclick="backToDashboard()">
+← Back
+</button>
+
+
+<h1 id="group-name"></h1>
+
+
+
+<button onclick="showCreateSession()">
++ Add Study Session
+</button>
+
+
+<button onclick="showGroupMembers()">
+Members
+</button>
+
+
+
+<h2>
+Study Sessions
+</h2>
+
+
+<div id="session-list">
+
+No sessions
+
+</div>
+
+
+
+<h2>
+Resources
+</h2>
+
+
+<input id="resourceTitle"
+placeholder="Resource title">
+
+
+<input id="resourceLink"
+placeholder="Google Drive / File Link">
+
+
+<button onclick="addResource()">
+Upload Resource
+</button>
+
+
+<div id="resource-list">
+
+No resources
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- CREATE GROUP MODAL -->
+
+
+<div id="create-group-modal" class="modal hidden">
+
+
+<h2>
+Create Study Group
+</h2>
+
+
+<input id="groupName"
+placeholder="Group name">
+
+
+<textarea id="groupDesc"
+placeholder="Description">
+</textarea>
+
+
+<button onclick="createGroup()">
+Create
+</button>
+
+
+<button onclick="hideModals()">
+Cancel
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- CREATE SESSION MODAL -->
+
+
+<div id="create-session-modal" class="modal hidden">
+
+
+<h2>
+Create Study Session
+</h2>
+
+
+<input id="sessionTopic"
+placeholder="Topic">
+
+
+<input id="sessionDate"
+type="date">
+
+
+<input id="sessionStart"
+type="time">
+
+
+<input id="sessionEnd"
+type="time">
+
+
+<input id="sessionVenue"
+placeholder="Venue">
+
+
+<button onclick="createSession()">
+Create
+</button>
+
+
+<button onclick="hideModals()">
+Cancel
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- MEMBERS MODAL -->
+
+
+<div id="members-modal" class="modal hidden">
+
+
+<h2>
+Group Members
+</h2>
+
+
+<div id="members-list">
+
+</div>
+
+
+<select id="add-member-select">
+
+</select>
+
+
+<button onclick="addMemberToGroup()">
+Add Member
+</button>
+
+
+<button onclick="hideModals()">
+Close
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!--<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+
+
+
+<script>
+window.onerror = function(msg, url, line) {
+    document.body.innerHTML = "<pre style='color:red;white-space:pre-wrap'>ERROR: " + msg + " (line " + line + ")</pre>" + document.body.innerHTML;
+};
+</script>
+
+
+
+
+
+<script src="app2.js"></script>
+
+
+</body>
+</html>
